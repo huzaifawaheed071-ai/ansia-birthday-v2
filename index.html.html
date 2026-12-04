@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Ansia 🎂</title>
+<style>
+:root{--bg1:#fff1f5;--bg2:#e9e4ff;--card:#ffffffd9;--text:#2b2140;--muted:#6d6385;--accent:#ff4f8b;--accent2:#7c5cff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1b1030;--bg2:#2a1450;--card:#ffffff17;--text:#fff4fa;--muted:#c3b6e0;--accent:#ff6fa3;--accent2:#9d86ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#1b1030;--bg2:#2a1450;--card:#ffffff17;--text:#fff4fa;--muted:#c3b6e0;--accent:#ff6fa3;--accent2:#9d86ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:50}
+.bl{position:fixed;bottom:-80px;font-size:40px;z-index:1;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-120vh) rotate(20deg)}}
+section{max-width:520px;margin:0 auto;padding:28px 20px;position:relative;z-index:2}
+.stage{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.hidden{display:none!important}
+.big{font-size:64px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(34px,10vw,52px);margin:6px 0;line-height:1.1;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:4px 0}
+p{color:var(--muted);line-height:1.6;margin:6px 0}
+input{width:100%;max-width:300px;padding:14px 16px;border-radius:14px;border:2px solid var(--accent2);background:var(--card);color:var(--text);font-size:17px;text-align:center;outline:none}
+button{padding:13px 26px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+button:active{transform:scale(.97)}
+.alt{background:var(--card);color:var(--text);border:2px solid var(--accent2)}
+#err{min-height:44px;color:var(--accent);font-weight:600}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 6px 24px #0000001a;text-align:left;opacity:0;transform:translateY(24px);transition:all .7s}
+.card.show{opacity:1;transform:none}
+.card h3{margin:0 0 6px;color:var(--text)}
+.cd{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.cd div{background:var(--card);border-radius:16px;padding:12px 6px;min-width:66px}
+.cd b{display:block;font-size:28px;color:var(--accent)}
+.cd span{font-size:12px;color:var(--muted)}
+#cake{font-size:96px;cursor:pointer;user-select:none;margin:10px 0}
+.flame{display:inline-block;animation:flick .3s infinite alternate}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.15) rotate(3deg)}}
+.bar{width:100%;max-width:320px;height:16px;border-radius:99px;background:var(--card);overflow:hidden;border:2px solid var(--accent2)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.boxes{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.box{font-size:62px;cursor:pointer;background:var(--card);border-radius:18px;padding:10px 14px;transition:transform .2s}
+.box:active{transform:scale(.9) rotate(-6deg)}
+.prize{min-height:70px;font-weight:600;color:var(--text);font-size:17px;padding:8px}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%) translateY(-120px);width:min(92vw,420px);background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--accent2);border-radius:16px;padding:12px 14px;z-index:60;transition:transform .5s;text-align:left;color:var(--text);box-shadow:0 8px 28px #0003}
+.toast.in{transform:translateX(-50%) translateY(0)}
+#no{transition:all .25s}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="toast" id="toast"></div>
+
+<!-- STAGE 1: password -->
+<section id="s1" class="stage">
+  <div class="big">🔐</div>
+  <h2>Top Secret Birthday File</h2>
+  <p>Sirf ek banda yeh khol sakta hai. Snapchat pe tumhara naam kya hai? 👀</p>
+  <input id="ans" placeholder="Snapchat name..." autocomplete="off">
+  <button id="go">Unlock karo ✨</button>
+  <div id="err"></div>
+</section>
+
+<!-- STAGE 2: are you Ansia -->
+<section id="s2" class="stage hidden">
+  <div class="big">🕵️</div>
+  <h2>Security Check</h2>
+  <p>Kya tum hi <b>Ansia</b> ho? Jhoot bola toh cake nahi milega.</p>
+  <div style="display:flex;gap:16px;align-items:center;justify-content:center;min-height:60px">
+    <button id="yes">Haan, main hi hoon 😎</button>
+    <button id="no" class="alt">Nahi 🙈</button>
+  </div>
+  <p id="nohint" style="min-height:24px"></p>
+</section>
+
+<!-- STAGE 3: fake loading -->
+<section id="s3" class="stage hidden">
+  <div class="big">🎂</div>
+  <h2>Surprise load ho raha hai...</h2>
+  <div class="bar"><i id="fill"></i></div>
+  <p id="lmsg">Starting...</p>
+</section>
+
+<!-- MAIN -->
+<section id="main" class="hidden">
+  <p style="font-size:18px;margin-top:20px">🎉 Aaj ka din sirf tumhara hai 🎉</p>
+  <h1>Happy Birthday<br>Ansia!</h1>
+  <p id="sub"></p>
+  <div class="cd" id="cd"></div>
+
+  <div id="cake" title="Tap karo"><span class="flame">🔥</span><br>🎂</div>
+  <p id="hint">Cake pe tap karo, candle bujhao aur wish maango 🕯️</p>
+
+  <div class="card"><h3>💖 Teri smile ke naam</h3><p>Allah kare tumhari zindagi hamesha khushiyon, hansi aur sukoon se bhari rahe. Jahan bhi jao, wahan roshni phailao.</p></div>
+  <div class="card"><h3>🌟 Tumhare khwabon ke naam</h3><p>Jo bhi dil mein hai, woh poora ho. Aur har mushkil tumhare liye bas ek chhota sa step ban kar reh jaye.</p></div>
+
+  <h2 style="margin-top:30px">🎁 Apna gift chuno</h2>
+  <p>Teen boxes hain. Ek hi khulega. Soch samajh ke!</p>
+  <div class="boxes"><div class="box" data-i="0">🎁</div><div class="box" data-i="1">🎁</div><div class="box" data-i="2">🎁</div></div>
+  <div class="prize" id="prize"></div>
+
+  <div class="card"><h3>🎈 Is saal ke naam</h3><p>Naya saal, nayi kamyabiyan, bohat saari yaadein aur dher saara cake. Enjoy your day to the fullest!</p></div>
+
+  <h2 style="margin-top:30px">🍕 Treat?</h2>
+  <p>Birthday wali ladki se treat maangni chahiye ya nahi?</p>
+  <div style="display:flex;gap:14px;justify-content:center;margin:10px 0;min-height:56px">
+    <button id="t1">Bilkul maangni chahiye 😈</button>
+  </div>
+  <p id="tmsg" style="min-height:24px;font-weight:600"></p>
+
+  <p style="margin-top:26px;font-size:18px;color:var(--text)">Dher saari duaon ke saath,<br><b id="from">Huzaifa</b> 💫</p>
+  <button id="again" style="margin:18px 0 40px">🎊 Phir se confetti</button>
+</section>
+
+<script>
+(function(){
+var NAME_OK=["madiha"], BDAY={m:11,d:5}, FROM="Huzaifa";
+var $=function(i){return document.getElementById(i)};
+$("from").textContent=FROM;
+
+/* confetti */
+var cv=$("c"),cx=cv.getContext("2d"),parts=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener("resize",size);
+function burst(n){var cols=["#ff4f8b","#7c5cff","#ffd54f","#4fd1c5","#ff8a65","#ffffff"];
+  for(var i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-3,s:Math.random()*8+4,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%6],l:140+Math.random()*60});
+  if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.l>0&&p.y<innerHeight+20});
+  parts.forEach(function(p){p.vy+=.25;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  if(parts.length)requestAnimationFrame(tick);else run=false}
+
+/* balloons */
+var bi=null;
+function balloons(){if(bi)return;bi=setInterval(function(){var b=document.createElement("div");b.className="bl";
+  b.textContent=["🎈","🎈","🎀","✨","💖"][Math.floor(Math.random()*5)];b.style.left=Math.random()*92+"%";
+  b.style.animationDuration=(6+Math.random()*5)+"s";document.body.appendChild(b);setTimeout(function(){b.remove()},11500)},700)}
+
+/* toast */
+var tt;function toast(t){var e=$("toast");e.innerHTML=t;e.classList.add("in");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("in")},3800)}
+
+function go(from,to){$(from).classList.add("hidden");$(to).classList.remove("hidden");scrollTo(0,0)}
+
+/* STAGE 1 */
+var wrong=0,roasts=["Nahi yaar 😅 yeh toh nahi hai!","Hmm, kya tum waqai Ansia ho? 🤨","Aur ek koshish... Snapchat ka naam socho!","Pehle Snapchat khol ke dekh lo 😂","Itni mushkil toh nahi hai! 🙃"];
+function s1(){var v=$("ans").value.trim().toLowerCase();
+  if(NAME_OK.indexOf(v)>-1){$("err").textContent="";go("s1","s2");burst(60)}
+  else{var m=roasts[wrong%roasts.length];wrong++;
+    if(wrong>=3)m+="  💡 Hint: 'M' se shuru hota hai";$("err").textContent=m}}
+$("go").onclick=s1;$("ans").addEventListener("keydown",function(e){if(e.key==="Enter")s1()});
+
+/* STAGE 2 */
+var dodge=0,nm=["Nahi 🙈","Pakka nahi? 🤔","Jhoot mat bolo 😏","Bhaag mat 🏃‍♀️","Thak gayi? 😂"];
+function run2(e){e.preventDefault();var n=$("no");
+  if(dodge>=5){n.textContent="Chalo, haan hi sahi 😅";n.style.position="";n.onclick=function(){$("nohint").textContent="";next2()};return}
+  dodge++;n.style.position="fixed";
+  n.style.left=(10+Math.random()*(innerWidth-150))+"px";n.style.top=(100+Math.random()*(innerHeight-220))+"px";
+  n.textContent=nm[Math.min(dodge,4)];
+  $("nohint").textContent=dodge<3?"Yeh button thoda sharmila hai 😄":"Pakadna mushkil hai na? 😂"}
+$("no").addEventListener("pointerenter",run2);$("no").addEventListener("touchstart",run2,{passive:false});$("no").onclick=run2;
+function next2(){go("s2","s3");load()}
+$("yes").onclick=function(){toast("✅ Verified! Welcome, Ansia 👑");next2()};
+
+/* STAGE 3 */
+var steps=[[12,"Cake bake ho raha hai... 🍰"],[30,"Candles gin rahe hain... 🕯️"],[55,"Balloons mein hawa bhar rahe hain... 🎈"],[78,"Huzaifa se gift mang rahe hain... 🎁"],[99,"99% pe atak gaya... internet slow hai 🐌"]];
+function load(){var i=0;(function step(){
+  if(i<steps.length){$("fill").style.width=steps[i][0]+"%";$("lmsg").textContent=steps[i][1];i++;setTimeout(step,i===steps.length?500:900)}
+  else{setTimeout(function(){$("lmsg").textContent="Ruko ruko... cake ne thora sa khud khaa liya 😳"},1500);
+    setTimeout(function(){$("lmsg").textContent="Koi baat nahi, tumhare liye naya aa gaya! 🎉";$("fill").style.width="100%"},3400);
+    setTimeout(reveal,4600)}})()}
+
+/* MAIN */
+function reveal(){go("s3","main");burst(200);balloons();countdown();
+  var cs=document.querySelectorAll(".card");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}})},{threshold:.2});cs.forEach(function(c){io.observe(c)})}
+  else cs.forEach(function(c){c.classList.add("show")});
+  var notes=["🔔 Cake: 'Please mujhe zyada mat khana' 🥺","🔔 Balloons: 'Hum udne wale hain, pakad lo!' 🎈","🔔 Huzaifa: 'Treat ka bhool mat jana' 😂","🔔 Confetti: 'Safai tum karogi' 🧹"];
+  notes.forEach(function(n,i){setTimeout(function(){toast(n)},4000+i*9000)})}
+
+function countdown(){var box=$("cd"),sub=$("sub");
+  function upd(){var now=new Date(),y=now.getFullYear(),t=new Date(y,BDAY.m,BDAY.d),end=new Date(y,BDAY.m,BDAY.d+1);
+    if(now>=t&&now<end){box.innerHTML="";sub.textContent="Aaj tumhara birthday hai! 🥳";return}
+    if(now>=end)t=new Date(y+1,BDAY.m,BDAY.d);
+    var s=Math.floor((t-now)/1000),d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);s%=60;
+    sub.textContent="Tumhare special din mein abhi thora time baaki hai ⏳";
+    box.innerHTML=[[d,"din"],[h,"ghante"],[m,"minute"],[s,"second"]].map(function(a){return "<div><b>"+a[0]+"</b><span>"+a[1]+"</span></div>"}).join("")}
+  upd();setInterval(upd,1000)}
+
+var lit=true;
+$("cake").onclick=function(){var f=document.querySelector(".flame");
+  if(lit){lit=false;f.style.visibility="hidden";burst(200);$("hint").textContent="Wish maang li? Inshallah poori hogi! ✨"}
+  else{lit=true;f.style.visibility="visible";$("hint").textContent="Candle phir jala di 🕯️ dobara bujhao!"}};
+
+/* gift boxes */
+var prizes=["🍫 Ek Dairy Milk... jo tumhe khud kharidni paregi 😂","💌 Dher saari duaen aur ek bohat bada hug (virtual wala) 🤗","🎟️ 'Ek treat ka voucher' — terms: yeh fake hai, haha! 😜"],opened=false;
+document.querySelectorAll(".box").forEach(function(b){b.onclick=function(){
+  var i=+b.getAttribute("data-i");b.textContent=["🍫","💌","🎟️"][i];burst(80);
+  $("prize").textContent=prizes[i];if(!opened){opened=true;setTimeout(function(){toast("🕵️ Baaki boxes mein bhi yahi tha, trust me 😂")},1800)}}});
+
+/* treat button */
+var tc=0,tl=["Bilkul maangni chahiye 😈","Sure? 😳","Phir se soch lo 🥲","Dil toot gaya 💔"];
+$("t1").onclick=function(){tc++;burst(60);
+  var m=["Haha, treat toh banti hai! Main wait kar raha hoon 😎🍕","Arre itna confident? 😂 Chalo, shayad ho jaye!","Theek hai theek hai, par pizza tumhari taraf se 🍕😜"];
+  $("tmsg").textContent=m[(tc-1)%m.length]};
+$("again").onclick=function(){burst(240)};
+})();
+</script>
+</body>
+</html>
